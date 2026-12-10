@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Башха: главная</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F7F4}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rb{width:44px;height:44px;border-radius:50%;background:#FFFFFF;border:1px solid rgba(17,24,20,.08);display:grid;place-items:center;color:#111814;padding:0;cursor:pointer;position:relative;box-sizing:border-box}
+.add{width:36px;height:36px;border-radius:12px;border:0;background:#1F9D55;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.stp{display:flex;align-items:center;gap:2px;background:#1F9D55;border-radius:12px;padding:3px;color:#fff}
+.stp button{width:30px;height:30px;border-radius:9px;border:0;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.ph{width:100%;height:100%;object-fit:cover;display:block}
+.nav a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#6B756F;position:relative}
+.nav a.on{background:#1F9D55;color:#fff}
+.hs::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:#F5F7F4;color:#111814;font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden">
+<div class="hs" style="position:absolute;inset:0;overflow-y:auto;padding:14px 0 190px">
+
+<div style="display:flex;align-items:center;gap:12px;padding:0 16px">
+<div style="flex:1;min-width:0">
+<div style="font-size:12px;font-weight:700;color:#1F9D55;letter-spacing:.3px">ДОСТАВКА ЗА 30–60 МИН</div>
+<div style="display:flex;align-items:center;gap:4px;font-size:16px;font-weight:700;margin-top:2px">ул. Ленина, 24<svg class="i" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+</div>
+<a href="Login.dc.html" aria-label="Профиль" style="width:44px;height:44px;border-radius:50%;background:#1F9D55;color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px">С</a>
+</div>
+
+<label style="margin:14px 16px 0;height:50px;border-radius:16px;background:#FFFFFF;border:1px solid rgba(17,24,20,.08);display:flex;align-items:center;gap:10px;padding:0 16px;color:#6B756F">
+<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M20 20l-4-4"/></svg>
+<input placeholder="Найти: молоко, хлеб, бананы" aria-label="Поиск" style="flex:1;min-width:0;background:none;border:0;outline:none;color:#111814;font:500 15px Inter,sans-serif">
+</label>
+
+<div style="margin:14px 16px 0;height:150px;border-radius:24px;background:#146C3A;position:relative;overflow:hidden;color:#fff">
+<img src="/_blob/d29069bdc766e398fdefd4faa8036e73" alt="" style="position:absolute;right:-30px;top:-10px;width:190px;height:190px;border-radius:50%;object-fit:cover">
+<div style="position:relative;padding:18px;width:190px">
+<div style="font-size:11px;font-weight:800;letter-spacing:.6px;color:#A8E6BF">НЕДЕЛЯ СВЕЖЕГО</div>
+<div style="font-size:22px;font-weight:800;line-height:1.15;margin-top:6px;letter-spacing:-.4px">−20% на овощи и фрукты</div>
+<a href="Product.dc.html" style="display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:99px;background:#FFB020;color:#111814;font-size:13px;font-weight:800;margin-top:12px">Смотреть</a>
+</div>
+</div>
+
+<div style="display:flex;align-items:baseline;justify-content:space-between;padding:22px 16px 10px">
+<div style="font-size:19px;font-weight:800;letter-spacing:-.3px">Категории</div>
+<span style="font-size:14px;font-weight:600;color:#1F9D55">Все</span>
+</div>
+<div class="hs" style="display:flex;gap:12px;overflow-x:auto;padding:0 16px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="6">
+<button onClick="{{c.pick}}" style="flex:0 0 70px;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;cursor:pointer;font-family:Inter,sans-serif">
+<span style="width:66px;height:66px;border-radius:20px;overflow:hidden;background:#fff;box-sizing:border-box;border:{{c.ring}}"><img class="ph" src="{{c.img}}" alt=""></span>
+<span style="font-size:12px;font-weight:{{c.fw}};color:{{c.col}};line-height:1.2;text-align:center">{{c.name}}</span>
+</button>
+</sc-for>
+</div>
+
+<div style="display:flex;align-items:baseline;justify-content:space-between;padding:22px 16px 10px">
+<div style="font-size:19px;font-weight:800;letter-spacing:-.3px">Хиты и акции</div>
+<span style="font-size:14px;font-weight:600;color:#1F9D55">Все</span>
+</div>
+<div class="hs" style="display:flex;gap:10px;overflow-x:auto;padding:0 16px">
+<sc-for list="{{hits}}" as="p" hint-placeholder-count="4">
+<div style="flex:0 0 156px;background:#FFFFFF;border-radius:20px;padding:8px;box-sizing:border-box">
+<a href="Product.dc.html" style="display:block;height:120px;border-radius:14px;overflow:hidden;position:relative"><img class="ph" src="{{p.img}}" alt="{{p.name}}">
+<span style="position:absolute;top:6px;left:6px;height:22px;padding:0 8px;border-radius:99px;background:{{p.badgeBg}};color:{{p.badgeCol}};font-size:11px;font-weight:800;display:grid;place-items:center">{{p.badge}}</span></a>
+<div style="font-size:14px;font-weight:600;margin:8px 2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{p.name}}</div>
+<div style="font-size:12px;color:#6B756F;margin:2px 2px 0">{{p.w}}</div>
+<div style="display:flex;align-items:flex-end;justify-content:space-between;margin:6px 2px 0">
+<div><div style="font-size:12px;color:#6B756F;text-decoration:line-through;height:15px">{{p.old}}</div><div style="font-size:17px;font-weight:800">{{p.price}}</div></div>
+<sc-if value="{{p.none}}" hint-placeholder-val="{{true}}"><button class="add" aria-label="В корзину" onClick="{{p.inc}}"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></sc-if>
+<sc-if value="{{p.some}}" hint-placeholder-val="{{false}}"><button class="add" style="width:auto;padding:0 10px;font:800 14px Inter,sans-serif" onClick="{{p.inc}}">{{p.qty}}</button></sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+
+<div style="font-size:19px;font-weight:800;letter-spacing:-.3px;padding:22px 16px 10px">{{gridTitle}}</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 16px">
+<sc-for list="{{grid}}" as="p" hint-placeholder-count="6">
+<div style="background:#FFFFFF;border-radius:20px;padding:8px">
+<a href="Product.dc.html" style="display:block;height:130px;border-radius:14px;overflow:hidden"><img class="ph" src="{{p.img}}" alt="{{p.name}}"></a>
+<div style="font-size:14px;font-weight:600;margin:8px 2px 0;line-height:1.25;height:35px;overflow:hidden">{{p.name}}</div>
+<div style="font-size:12px;color:#6B756F;margin:2px 2px 0">{{p.w}}</div>
+<div style="display:flex;align-items:center;justify-content:space-between;margin:8px 2px 2px">
+<div style="font-size:17px;font-weight:800">{{p.price}}</div>
+<sc-if value="{{p.none}}" hint-placeholder-val="{{true}}"><button class="add" aria-label="В корзину" onClick="{{p.inc}}"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></sc-if>
+<sc-if value="{{p.some}}" hint-placeholder-val="{{false}}"><div class="stp"><button aria-label="Меньше" onClick="{{p.dec}}"><svg class="i" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><span style="min-width:16px;text-align:center;font-weight:800;font-size:14px">{{p.qty}}</span><button aria-label="Больше" onClick="{{p.inc}}"><svg class="i" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<sc-if value="{{hasCart}}" hint-placeholder-val="{{true}}">
+<a href="Cart.dc.html" style="position:absolute;left:16px;right:16px;bottom:88px;height:60px;border-radius:20px;background:#1F9D55;color:#fff;display:flex;align-items:center;gap:12px;padding:0 8px 0 16px;box-shadow:0 12px 28px rgba(31,157,85,.35)">
+<div style="flex:1"><div style="font-size:16px;font-weight:800">{{cartText}}</div><div style="font-size:12px;opacity:.85">Экономия {{saved}}</div></div>
+<span style="height:44px;padding:0 16px;border-radius:14px;background:#fff;color:#1F9D55;display:flex;align-items:center;gap:4px;font-weight:800;font-size:14px">Корзина<svg class="i" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
+</a>
+</sc-if>
+
+<nav class="nav" style="position:absolute;left:28px;right:28px;bottom:18px;display:flex;justify-content:space-between;padding:6px;background:#FFFFFF;border:1px solid rgba(17,24,20,.08);border-radius:99px;box-shadow:0 10px 30px rgba(17,24,20,.12)">
+<a class="on" href="Main.dc.html" aria-label="Главная"><svg class="i" viewBox="0 0 24 24"><path d="M3.5 11 12 3.8 20.5 11v8.7a1.3 1.3 0 0 1-1.3 1.3h-4.4v-6h-4.6v6H4.8a1.3 1.3 0 0 1-1.3-1.3z"/></svg></a>
+<a href="Main.dc.html" aria-label="Избранное"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.3 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></a>
+<a href="Cart.dc.html" aria-label="Корзина"><svg class="i" viewBox="0 0 24 24"><path d="M2.5 3.5h2.6l2.3 11.2a1.8 1.8 0 0 0 1.8 1.4h8.6a1.8 1.8 0 0 0 1.8-1.4L21 7H6.4M8 20.5a1 1 0 1 0 2 0a1 1 0 1 0-2 0M17 20.5a1 1 0 1 0 2 0a1 1 0 1 0-2 0"/></svg></a>
+<a href="Orders.dc.html" aria-label="Заказы"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg></a>
+<a href="Login.dc.html" aria-label="Профиль"><svg class="i" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8a4 4 0 1 0 0 8M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg></a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { q: { ban: 1, milk: 2 }, cat: 'all' }; }
+  renderVals() {
+    const IMG = { apples:'/_blob/17d680d2430215146a42558a4c267ee2', banana:'/_blob/09f970dee61b8c519b17e6d4350a6845', banner:'/_blob/d29069bdc766e398fdefd4faa8036e73', buckwheat:'/_blob/64ec7fc94ae79c42649c8382b27ee90b', cheese:'/_blob/42e2d4ab5bf758000019b4d412639b57', chicken:'/_blob/18a84d71364ae6e778fe688eb2165141', choc:'/_blob/63c813b07b674dcce22821b1226fb06b', juice:'/_blob/74a8183209bf6483ba826042cb571ed5', kefir:'/_blob/c213a60749e46abe45e3224f2e0fe0fa', loaf:'/_blob/8e7f59404cb4fdce9ba4466ca30aca1d', milk:'/_blob/ce610933f6fe50ed3696f343ab5478ec', mince:'/_blob/c565cff009f70fae543842b99e6c3f81', rye:'/_blob/b6e197f4914c69d7e8430d4cbe894123', soap:'/_blob/b8bc2e888574454b0392d1330161f43f', tomato:'/_blob/eb2c1fe1427cd35dad5307196deee9ad' };
+    const fmt = (n) => Math.round(n).toLocaleString('ru-RU').replace(/ /g, ' ') + ' ₽';
+    const q = this.state.q;
+    const set = (id, d) => this.setState({ q: { ...q, [id]: Math.max(0, (q[id] || 0) + d) } });
+    const mk = (p) => { const qty = q[p.id] || 0; return { ...p, img: IMG[p.img], price: fmt(p.p), old: p.o ? fmt(p.o) : '',
+      badgeBg: p.badge === 'Хит' ? '#1F9D55' : '#FFB020', badgeCol: p.badge === 'Хит' ? '#fff' : '#111814',
+      qty, some: qty > 0, none: qty === 0, inc: () => set(p.id, 1), dec: () => set(p.id, -1) }; };
+    const H = [
+      { id:'ban', k:'fruit', img:'banana', name:'Бананы', w:'1 кг', p:119, o:139, badge:'−15%' },
+      { id:'milk', k:'milk', img:'milk', name:'Молоко 3,2%', w:'1 л', p:89, badge:'Хит' },
+      { id:'chk', k:'meat', img:'chicken', name:'Куриное филе', w:'1 кг', p:399, o:459, badge:'−13%' },
+      { id:'brd', k:'bread', img:'rye', name:'Хлеб Бородинский', w:'400 г', p:54, badge:'Хит' }
+    ];
+    const A = [
+      { id:'app', k:'fruit', img:'apples', name:'Яблоки красные', w:'1 кг', p:149 },
+      { id:'tom', k:'fruit', img:'tomato', name:'Помидоры на ветке', w:'1 кг', p:189 },
+      { id:'chs', k:'milk', img:'cheese', name:'Сыр Российский', w:'200 г', p:219 },
+      { id:'kef', k:'milk', img:'kefir', name:'Кефир 2,5%', w:'900 мл', p:79 },
+      { id:'mince', k:'meat', img:'mince', name:'Фарш говяжий', w:'500 г', p:329 },
+      { id:'loaf', k:'bread', img:'loaf', name:'Батон пшеничный', w:'350 г', p:49 },
+      { id:'juice', k:'drink', img:'juice', name:'Сок апельсиновый', w:'1 л', p:129 },
+      { id:'buck', k:'grain', img:'buckwheat', name:'Гречка ядрица', w:'900 г', p:99 },
+      { id:'choc', k:'sweet', img:'choc', name:'Шоколад молочный', w:'90 г', p:89 },
+      { id:'dish', k:'clean', img:'soap', name:'Средство для посуды', w:'500 мл', p:159 }
+    ];
+    const CL = [['all','Все','tomato'],['fruit','Овощи и фрукты','apples'],['milk','Молочное','milk'],['meat','Мясо','mince'],['bread','Хлеб','loaf'],['drink','Напитки','juice'],['grain','Бакалея','buckwheat'],['sweet','Сладости','choc'],['clean','Бытовая химия','soap']];
+    const cat = this.state.cat;
+    const cats = CL.map(([id, name, img]) => ({ name, img: IMG[img], ring: id === cat ? '2px solid #1F9D55' : '0', fw: id === cat ? 800 : 600, col: id === cat ? '#1F9D55' : '#111814', pick: () => this.setState({ cat: id }) }));
+    const all = H.concat(A);
+    const grid = all.filter((p) => cat === 'all' ? A.includes(p) : p.k === cat).map(mk);
+    const count = Object.values(q).reduce((a, b) => a + b, 0);
+    const sum = all.reduce((a, p) => a + (q[p.id] || 0) * p.p, 0);
+    const saved = all.reduce((a, p) => a + (q[p.id] || 0) * ((p.o || p.p) - p.p), 0);
+    const w = count % 10 === 1 && count !== 11 ? 'товар' : count % 10 >= 2 && count % 10 <= 4 && (count < 12 || count > 14) ? 'товара' : 'товаров';
+    return { cats, hits: H.map(mk), grid, gridTitle: cat === 'all' ? 'Все товары' : CL.find((c) => c[0] === cat)[1],
+      hasCart: count > 0, cartText: count + ' ' + w + ' · ' + fmt(sum), saved: fmt(saved) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Башха: корзина</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F7F4}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rb{width:44px;height:44px;border-radius:50%;background:#FFFFFF;border:1px solid rgba(17,24,20,.08);display:grid;place-items:center;color:#111814;padding:0;cursor:pointer;box-sizing:border-box}
+.stp button{width:30px;height:30px;border-radius:9px;border:0;background:#FFFFFF;color:#111814;display:grid;place-items:center;cursor:pointer;padding:0}
+.seg{flex:1;height:42px;border-radius:12px;border:0;background:transparent;color:#6B756F;font:700 15px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.seg.on{background:#FFFFFF;color:#111814;box-shadow:0 2px 8px rgba(17,24,20,.08)}
+.opt{width:100%;display:flex;align-items:center;gap:12px;background:#FFFFFF;border:1.5px solid transparent;border-radius:20px;padding:14px;color:#111814;cursor:pointer;text-align:left;font-family:Inter,sans-serif;box-sizing:border-box}
+.opt.on{border-color:#1F9D55;background:#F4FBF6}
+.ic{width:42px;height:42px;border-radius:12px;background:#E9F6EE;color:#1F9D55;display:grid;place-items:center;flex:none}
+.h2{font-size:17px;font-weight:800;margin:22px 4px 10px}
+.hs::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:#F5F7F4;color:#111814;font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden">
+<div class="hs" style="position:absolute;inset:0;overflow-y:auto;padding:14px 16px 130px">
+<div style="display:flex;align-items:center;gap:12px">
+<a class="rb" href="Main.dc.html" aria-label="Назад"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+<h1 style="margin:0;font-size:26px;font-weight:800;letter-spacing:-.5px;flex:1">Корзина</h1>
+<span style="font-size:14px;color:#6B756F">{{countText}}</span>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px;margin-top:16px">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="5">
+<div style="display:flex;align-items:center;gap:12px;background:#FFFFFF;border-radius:20px;padding:8px 10px 8px 8px">
+<img src="{{it.img}}" alt="" style="width:58px;height:58px;border-radius:14px;object-fit:cover;flex:none">
+<div style="flex:1;min-width:0">
+<div style="font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{it.name}}</div>
+<div style="font-size:15px;font-weight:800;margin-top:3px">{{it.sum}}</div>
+</div>
+<div class="stp" style="display:flex;align-items:center;gap:2px;background:#F1F4F0;border-radius:12px;padding:3px">
+<button aria-label="Меньше" onClick="{{it.dec}}"><svg class="i" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<span style="min-width:44px;text-align:center;font-weight:700;font-size:13px">{{it.qtyText}}</span>
+<button aria-label="Больше" onClick="{{it.inc}}"><svg class="i" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+</div>
+</div>
+</sc-for>
+</div>
+
+<div class="h2">Получение</div>
+<div style="display:flex;gap:4px;padding:4px;border-radius:16px;background:#E8ECE7">
+<button class="{{segDel}}" onClick="{{toDel}}"><svg class="i" style="width:18px;height:18px" viewBox="0 0 24 24"><path d="M2.5 6h11v10h-11zM13.5 9.5h4l3 3.5v3h-7M5.5 18a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M15.5 18a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0"/></svg>Доставка</button>
+<button class="{{segPick}}" onClick="{{toPick}}"><svg class="i" style="width:18px;height:18px" viewBox="0 0 24 24"><path d="M4 9.5 5.5 4h13L20 9.5M4 9.5h16M4 9.5v10h16v-10M9.5 19.5v-5h5v5"/></svg>Самовывоз</button>
+</div>
+<div style="background:#FFFFFF;border-radius:20px;margin-top:8px">
+<div style="display:flex;align-items:center;gap:12px;padding:12px 14px">
+<div style="flex:1;min-width:0"><div style="font-size:13px;color:#6B756F">{{placeLabel}}</div><div style="font-size:15px;font-weight:600;margin-top:2px">{{place}}</div></div>
+<svg class="i" viewBox="0 0 24 24" style="color:#6B756F"><path d="M9 5l7 7-7 7"/></svg>
+</div>
+<div style="height:1px;background:rgba(17,24,20,.07);margin:0 14px"></div>
+<div style="display:flex;align-items:center;gap:12px;padding:12px 14px">
+<div style="flex:1"><div style="font-size:13px;color:#6B756F">Когда</div><div style="font-size:15px;font-weight:600;margin-top:2px">{{when}}</div></div>
+<svg class="i" viewBox="0 0 24 24" style="color:#6B756F"><path d="M9 5l7 7-7 7"/></svg>
+</div>
+</div>
+
+<div class="h2">Оплата</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<button class="{{optOnline}}" onClick="{{payOnline}}">
+<span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 6.5h18v11H3zM3 10h18M6.5 14.5h3"/></svg></span>
+<span style="flex:1"><span style="display:block;font-size:15px;font-weight:700">Онлайн картой</span><span style="display:block;font-size:13px;color:#6B756F;margin-top:2px">Сейчас, в приложении</span></span>
+<span style="width:22px;height:22px;border-radius:50%;border:2px solid {{rOnline}};display:grid;place-items:center;box-sizing:border-box"><span style="width:10px;height:10px;border-radius:50%;background:{{dOnline}}"></span></span>
+</button>
+<button class="{{optCash}}" onClick="{{payCash}}">
+<span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h18v10H3zM12 14.5a2.5 2.5 0 1 0 0-5a2.5 2.5 0 1 0 0 5M6 10v4M18 10v4"/></svg></span>
+<span style="flex:1"><span style="display:block;font-size:15px;font-weight:700">При получении</span><span style="display:block;font-size:13px;color:#6B756F;margin-top:2px">Наличными или картой</span></span>
+<span style="width:22px;height:22px;border-radius:50%;border:2px solid {{rCash}};display:grid;place-items:center;box-sizing:border-box"><span style="width:10px;height:10px;border-radius:50%;background:{{dCash}}"></span></span>
+</button>
+</div>
+
+<div style="background:#FFFFFF;border-radius:24px;padding:18px;margin-top:22px">
+<div style="display:flex;justify-content:space-between;font-size:15px;color:#6B756F"><span>Товары</span><span>{{goods}}</span></div>
+<div style="display:flex;justify-content:space-between;font-size:15px;color:#6B756F;margin-top:8px"><span>Доставка</span><span>{{ship}}</span></div>
+<div style="display:flex;justify-content:space-between;font-size:15px;color:#1F9D55;font-weight:600;margin-top:8px"><span>Скидка</span><span>{{disc}}</span></div>
+<div style="font-size:14px;color:#6B756F;margin-top:16px">Итого</div>
+<div style="font-size:40px;font-weight:800;letter-spacing:-1.5px">{{total}}</div>
+</div>
+</div>
+<div style="position:absolute;left:16px;right:16px;bottom:24px">
+<a href="Paid.dc.html" style="height:56px;border-radius:18px;background:#1F9D55;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;box-shadow:0 12px 28px rgba(31,157,85,.35)">{{cta}}</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { q: { ban: 1.5, milk: 2, chk: 1, brd: 1, choc: 3 }, del: false, online: true }; }
+  renderVals() {
+    const IMG = { banana:'/_blob/09f970dee61b8c519b17e6d4350a6845', milk:'/_blob/ce610933f6fe50ed3696f343ab5478ec', chicken:'/_blob/18a84d71364ae6e778fe688eb2165141', rye:'/_blob/b6e197f4914c69d7e8430d4cbe894123', choc:'/_blob/63c813b07b674dcce22821b1226fb06b' };
+    const s = this.state;
+    const fmt = (n) => Math.round(n).toLocaleString('ru-RU').replace(/ /g, ' ') + ' ₽';
+    const P = [
+      { id:'ban', name:'Бананы', p:119, o:139, kg:true, img:'banana' },
+      { id:'milk', name:'Молоко 3,2%, 1 л', p:89, img:'milk' },
+      { id:'chk', name:'Куриное филе', p:399, o:459, kg:true, img:'chicken' },
+      { id:'brd', name:'Хлеб Бородинский', p:54, img:'rye' },
+      { id:'choc', name:'Шоколад молочный', p:89, img:'choc' }
+    ];
+    const r = (x) => Math.round(x * 10) / 10;
+    const set = (id, v) => { const q = { ...s.q, [id]: v }; if (v <= 0) delete q[id]; this.setState({ q }); };
+    const items = P.filter((p) => s.q[p.id]).map((p) => { const n = s.q[p.id]; const st = p.kg ? 0.1 : 1;
+      return { ...p, img: IMG[p.img], sum: fmt(n * p.p), qtyText: p.kg ? String(n).replace('.', ',') + ' кг' : n + ' шт',
+        inc: () => set(p.id, r(n + st)), dec: () => set(p.id, r(n - st)) }; });
+    const goods = P.reduce((a, p) => a + (s.q[p.id] || 0) * (p.o || p.p), 0);
+    const real = P.reduce((a, p) => a + (s.q[p.id] || 0) * p.p, 0);
+    const ship = s.del ? (real >= 1500 ? 0 : 99) : 0; const total = real + ship; const n = items.length;
+    const on = '#1F9D55', off = '#C9CFCA';
+    return {
+      items, countText: n + (n === 1 ? ' товар' : n < 5 && n > 0 ? ' товара' : ' товаров'),
+      segDel: s.del ? 'seg on' : 'seg', segPick: s.del ? 'seg' : 'seg on',
+      toDel: () => this.setState({ del: true }), toPick: () => this.setState({ del: false }),
+      placeLabel: s.del ? 'Адрес' : 'Магазин', place: s.del ? 'ул. Ленина, 24, кв. 15' : 'Башха, ул. Гагарина, 8',
+      when: s.del ? 'Как можно скорее · 30–60 мин' : 'Будет готов через 30 мин',
+      optOnline: s.online ? 'opt on' : 'opt', optCash: s.online ? 'opt' : 'opt on',
+      payOnline: () => this.setState({ online: true }), payCash: () => this.setState({ online: false }),
+      rOnline: s.online ? on : off, dOnline: s.online ? on : 'transparent', rCash: s.online ? off : on, dCash: s.online ? 'transparent' : on,
+      goods: fmt(goods), ship: fmt(ship), disc: '−' + fmt(goods - real), total: fmt(total),
+      cta: s.online ? 'Оплатить ' + fmt(total) : 'Оформить заказ · ' + fmt(total)
+    };
+  }
+}
+</script>
+</body>
+</html>

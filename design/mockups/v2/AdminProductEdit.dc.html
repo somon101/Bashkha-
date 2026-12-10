@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Башха: новый товар</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F7F4}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rb{width:44px;height:44px;border-radius:50%;background:#FFFFFF;border:1px solid rgba(17,24,20,.08);display:grid;place-items:center;color:#111814;padding:0;cursor:pointer;box-sizing:border-box}
+.row{width:100%;display:flex;align-items:center;gap:12px;padding:14px 16px;background:transparent;border:0;color:#111814;font:600 15px Inter,sans-serif;cursor:pointer;text-align:left;box-sizing:border-box}
+.val{height:32px;padding:0 12px;border-radius:99px;background:#F1F4F0;display:flex;align-items:center;gap:4px;font-size:14px;font-weight:600}
+.seg{flex:1;height:36px;border-radius:99px;border:0;background:transparent;color:#6B756F;font:700 14px Inter,sans-serif;cursor:pointer}
+.seg.on{background:#1F9D55;color:#FFFFFF}
+.sb{width:34px;height:34px;border-radius:50%;border:0;background:#F1F4F0;color:#111814;display:grid;place-items:center;cursor:pointer;padding:0}
+.ln{height:1px;background:rgba(17,24,20,.08);margin:0 16px}
+.hs::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:#F5F7F4;color:#111814;font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden">
+<div class="hs" style="position:absolute;inset:0;overflow-y:auto;padding:14px 16px 120px">
+<div style="display:flex;align-items:center;gap:12px">
+<a class="rb" href="AdminProducts.dc.html" aria-label="Назад"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+<div style="font-size:17px;font-weight:700">Новый товар</div>
+</div>
+
+<button style="margin-top:16px;width:100%;height:150px;border-radius:24px;border:1.5px dashed rgba(31,157,85,.45);background:#F4FBF6;color:#1F9D55;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;font:600 14px Inter,sans-serif">
+<svg class="i" style="width:30px;height:30px" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3v11H4zM12 16.5a3 3 0 1 0 0-6a3 3 0 1 0 0 6"/></svg>
+Фото: камера или галерея
+</button>
+
+<input aria-label="Название товара" placeholder="Название" value="{{name}}" onChange="{{onName}}" style="margin-top:18px;width:100%;box-sizing:border-box;background:none;border:0;outline:none;color:#111814;font:800 28px Inter,sans-serif;letter-spacing:-.6px;padding:0 4px">
+<div style="font-size:13px;color:#6B756F;margin:4px 4px 0">Например: Молоко 3,2%, 1 л</div>
+
+<div style="background:#FFFFFF;border-radius:24px;padding:16px;margin-top:18px">
+<div style="font-size:13px;color:#6B756F">Цена</div>
+<div style="display:flex;align-items:center;gap:10px;margin-top:4px">
+<input aria-label="Цена" inputMode="numeric" value="{{price}}" onChange="{{onPrice}}" style="flex:1;min-width:0;background:none;border:0;outline:none;color:#111814;font:800 40px Inter,sans-serif;letter-spacing:-1.5px">
+<span style="font-size:28px;font-weight:800;color:#6B756F">₽</span>
+</div>
+<div style="display:flex;gap:4px;padding:4px;border-radius:99px;background:#F1F4F0;margin-top:10px">
+<button class="{{segPcs}}" onClick="{{toPcs}}">За штуку</button>
+<button class="{{segKg}}" onClick="{{toKg}}">За кг</button>
+</div>
+</div>
+
+<div style="background:#FFFFFF;border-radius:24px;margin-top:12px">
+<button class="row" onClick="{{cycleCat}}"><span style="flex:1">Категория</span><span class="val">{{cat}}<svg class="i" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
+<div class="ln"></div>
+<div class="row" style="cursor:default"><span style="flex:1">Остаток</span>
+<button class="sb" aria-label="Меньше" onClick="{{dec}}"><svg class="i" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<span style="min-width:56px;text-align:center;font-weight:800">{{stock}}</span>
+<button class="sb" aria-label="Больше" onClick="{{inc}}"><svg class="i" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+</div>
+<div class="ln"></div>
+<button class="row" onClick="{{cycleSale}}"><span style="flex:1">Скидка</span><span class="val">{{sale}}<svg class="i" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
+<div class="ln"></div>
+<button class="row" onClick="{{toggleHit}}"><span style="flex:1">Хит продаж</span>
+<span style="width:50px;height:30px;border-radius:99px;background:{{swBg}};position:relative;transition:background .15s"><span style="position:absolute;top:3px;left:{{swX}};width:24px;height:24px;border-radius:50%;background:{{swDot}};transition:left .15s"></span></span>
+</button>
+</div>
+<div style="font-size:13px;color:#6B756F;margin:10px 4px 0">{{preview}}</div>
+</div>
+
+<div style="position:absolute;left:16px;right:16px;bottom:24px">
+<a href="AdminProducts.dc.html" style="height:54px;border-radius:99px;background:{{saveBg}};color:{{saveCol}};display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;box-shadow:0 12px 30px rgba(0,0,0,.55)">Сохранить</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { name: 'Йогурт клубничный', price: '65', kg: false, cat: 1, stock: 24, sale: 0, hit: true }; }
+  renderVals() {
+    const s = this.state;
+    const CATS = ['Фрукты и овощи', 'Молочное', 'Мясо', 'Хлеб', 'Напитки', 'Бакалея', 'Сладости', 'Бытовая химия'];
+    const SALES = [0, 5, 10, 15, 20, 30];
+    const p = parseInt(s.price, 10) || 0;
+    const d = SALES[s.sale];
+    const np = Math.round(p * (100 - d) / 100);
+    const ready = s.name.trim().length > 0 && p > 0;
+    const unit = s.kg ? ' / кг' : '';
+    return {
+      name: s.name, price: s.price,
+      onName: (e) => this.setState({ name: e.target.value }),
+      onPrice: (e) => this.setState({ price: e.target.value.replace(/\D/g, '').slice(0, 6) }),
+      segPcs: s.kg ? 'seg' : 'seg on', segKg: s.kg ? 'seg on' : 'seg',
+      toPcs: () => this.setState({ kg: false }), toKg: () => this.setState({ kg: true }),
+      cat: CATS[s.cat], cycleCat: () => this.setState({ cat: (s.cat + 1) % CATS.length }),
+      stock: s.stock + (s.kg ? ' кг' : ' шт'),
+      inc: () => this.setState({ stock: s.stock + 1 }), dec: () => this.setState({ stock: Math.max(0, s.stock - 1) }),
+      sale: d ? '−' + d + '%' : 'Нет', cycleSale: () => this.setState({ sale: (s.sale + 1) % SALES.length }),
+      toggleHit: () => this.setState({ hit: !s.hit }),
+      swBg: s.hit ? '#1F9D55' : '#C9CFCA', swX: s.hit ? '23px' : '3px', swDot: '#FFFFFF',
+      preview: 'Покупатель увидит: ' + np + ' ₽' + unit + (d ? ' (было ' + p + ' ₽)' : '') + (s.hit ? ' · в «Хитах»' : ''),
+      saveBg: ready ? '#1F9D55' : '#E8ECE7', saveCol: ready ? '#FFFFFF' : '#6B756F'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Башха: товар</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F7F4}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rb{width:44px;height:44px;border-radius:50%;background:#FFFFFF;border:0;display:grid;place-items:center;color:#111814;padding:0;cursor:pointer;box-shadow:0 4px 14px rgba(17,24,20,.12)}
+.sb{width:40px;height:40px;border-radius:12px;border:0;background:#FFFFFF;color:#111814;display:grid;place-items:center;cursor:pointer;padding:0}
+.chip{height:30px;padding:0 12px;border-radius:99px;background:#F1F4F0;font-size:13px;font-weight:600;display:grid;place-items:center}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:#FFFFFF;color:#111814;font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden">
+<div style="height:360px;position:relative;background:#F1F4F0">
+<img src="/_blob/09f970dee61b8c519b17e6d4350a6845" alt="Бананы" style="width:100%;height:100%;object-fit:cover;display:block">
+<a class="rb" href="Main.dc.html" aria-label="Назад" style="position:absolute;top:14px;left:16px"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+<button class="rb" aria-label="В избранное" onClick="{{fav}}" style="position:absolute;top:14px;right:16px;color:{{favCol}}"><svg class="i" viewBox="0 0 24 24" style="fill:{{favFill}}"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.3 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></button>
+<span style="position:absolute;left:16px;bottom:16px;height:28px;padding:0 12px;border-radius:99px;background:#FFB020;color:#111814;font-size:13px;font-weight:800;display:grid;place-items:center">−15%</span>
+</div>
+<div style="padding:18px 16px 0;margin-top:-20px;background:#FFFFFF;border-radius:24px 24px 0 0;position:relative">
+<div style="font-size:13px;font-weight:700;color:#1F9D55">Овощи и фрукты</div>
+<h1 style="margin:4px 0 0;font-size:26px;font-weight:800;letter-spacing:-.5px">Бананы</h1>
+<div style="display:flex;align-items:baseline;gap:10px;margin-top:10px">
+<span style="font-size:34px;font-weight:800;letter-spacing:-1px">119 ₽</span>
+<span style="font-size:16px;color:#6B756F;text-decoration:line-through">139 ₽</span>
+<span style="font-size:14px;color:#6B756F">за 1 кг</span>
+</div>
+<div style="display:flex;gap:8px;margin-top:14px"><span class="chip">В наличии 34 кг</span><span class="chip">Эквадор</span></div>
+<p style="font-size:15px;line-height:1.5;color:#4A544E;margin:14px 0 0">Спелые сладкие бананы. Вес округляется при сборке, разницу пересчитаем.</p>
+</div>
+<div style="position:absolute;left:16px;right:16px;bottom:24px;background:#F1F4F0;border-radius:22px;padding:8px;display:flex;align-items:center;gap:8px">
+<div style="display:flex;align-items:center;gap:4px">
+<button class="sb" aria-label="Меньше" onClick="{{dec}}"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<div style="min-width:54px;text-align:center;font-weight:800;font-size:15px">{{qtyText}}</div>
+<button class="sb" aria-label="Больше" onClick="{{inc}}"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+</div>
+<a href="Cart.dc.html" style="flex:1;height:52px;border-radius:16px;background:#1F9D55;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;white-space:nowrap">В корзину · {{sum}}</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { kg: 1.5, fav: false }; }
+  renderVals() {
+    const kg = this.state.kg; const r = (x) => Math.round(x * 10) / 10;
+    return {
+      qtyText: String(kg).replace('.', ',') + ' кг',
+      sum: Math.round(kg * 119).toLocaleString('ru-RU').replace(/ /g, ' ') + ' ₽',
+      inc: () => this.setState({ kg: r(Math.min(kg + 0.1, 34)) }), dec: () => this.setState({ kg: r(Math.max(kg - 0.1, 0.1)) }),
+      fav: () => this.setState({ fav: !this.state.fav }),
+      favCol: this.state.fav ? '#E5484D' : '#111814', favFill: this.state.fav ? '#E5484D' : 'none'
+    };
+  }
+}
+</script>
+</body>
+</html>

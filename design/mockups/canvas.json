@@ -1,20 +1,279 @@
-{"v":3,"createdOnFiles":{"v":1,"at":"2026-12-10T10:00:00Z"},"title":"Башха: макеты приложения","launch":{"view":"canvas"},"pages":[],
-"boards":{
-"Login.dc.html":{"x":0,"y":0,"w":390,"h":844,"title":"1. Вход","is_interactive":true},
-"Main.dc.html":{"x":470,"y":0,"w":390,"h":844,"title":"2. Главная","is_interactive":true},
-"Product.dc.html":{"x":940,"y":0,"w":390,"h":844,"title":"3. Товар","is_interactive":true},
-"Cart.dc.html":{"x":1410,"y":0,"w":390,"h":844,"title":"4. Корзина и оформление","is_interactive":true},
-"Paid.dc.html":{"x":1880,"y":0,"w":390,"h":844,"title":"5. Оплачено, QR","is_interactive":true},
-"Orders.dc.html":{"x":2350,"y":0,"w":390,"h":844,"title":"6. Мои заказы","is_interactive":true},
-"AdminOrders.dc.html":{"x":0,"y":1300,"w":390,"h":844,"title":"7. Админ: заказы","is_interactive":true},
-"AdminProducts.dc.html":{"x":470,"y":1300,"w":390,"h":844,"title":"8. Админ: товары","is_interactive":true},
-"AdminProductEdit.dc.html":{"x":940,"y":1300,"w":390,"h":844,"title":"9. Админ: новый товар","is_interactive":true},
-"AdminScan.dc.html":{"x":1410,"y":1300,"w":390,"h":844,"title":"10. Админ: выдача по QR","is_interactive":true}
+{
+"v": 3,
+"createdOnFiles": {
+"v": 1,
+"at": "2026-12-10T10:00:00Z"
 },
-"order":["Main.dc.html","Login.dc.html","Product.dc.html","Cart.dc.html","Paid.dc.html","Orders.dc.html","AdminOrders.dc.html","AdminProducts.dc.html","AdminProductEdit.dc.html","AdminScan.dc.html"],
-"notes":{
-"t1":{"x":0,"y":-300,"text":"Покупатель","kind":"title1","maxW":2740},
-"t2":{"x":0,"y":1000,"text":"Админ","kind":"title1","maxW":1800},
-"n1":{"x":2820,"y":0,"w":300,"text":"Демо-входы (только для локальной версии):\nПокупатель: Сомон / 123456\nАдмин: admin / admin\n\nЦены только в рублях. Все экраны нажимаются: кнопка Play у каждого.","size":"m","fill":"orange"}
+"title": "Башха: макеты приложения",
+"launch": {
+"view": "canvas",
+"page": "v2"
 },
-"designSystems":[]}
+"pages": [
+{
+"id": "v2",
+"name": "Вариант 2: светлый зелёный"
+},
+{
+"id": "v1",
+"name": "Вариант 1: тёмный"
+}
+],
+"boards": {
+"Login.dc.html": {
+"x": 0,
+"y": 0,
+"w": 390,
+"h": 844,
+"title": "1. Вход",
+"is_interactive": true,
+"page": "v1"
+},
+"Main.dc.html": {
+"x": 470,
+"y": 0,
+"w": 390,
+"h": 844,
+"title": "2. Главная",
+"is_interactive": true,
+"page": "v1"
+},
+"Product.dc.html": {
+"x": 940,
+"y": 0,
+"w": 390,
+"h": 844,
+"title": "3. Товар",
+"is_interactive": true,
+"page": "v1"
+},
+"Cart.dc.html": {
+"x": 1410,
+"y": 0,
+"w": 390,
+"h": 844,
+"title": "4. Корзина и оформление",
+"is_interactive": true,
+"page": "v1"
+},
+"Paid.dc.html": {
+"x": 1880,
+"y": 0,
+"w": 390,
+"h": 844,
+"title": "5. Оплачено, QR",
+"is_interactive": true,
+"page": "v1"
+},
+"Orders.dc.html": {
+"x": 2350,
+"y": 0,
+"w": 390,
+"h": 844,
+"title": "6. Мои заказы",
+"is_interactive": true,
+"page": "v1"
+},
+"AdminOrders.dc.html": {
+"x": 0,
+"y": 1300,
+"w": 390,
+"h": 844,
+"title": "7. Админ: заказы",
+"is_interactive": true,
+"page": "v1"
+},
+"AdminProducts.dc.html": {
+"x": 470,
+"y": 1300,
+"w": 390,
+"h": 844,
+"title": "8. Админ: товары",
+"is_interactive": true,
+"page": "v1"
+},
+"AdminProductEdit.dc.html": {
+"x": 940,
+"y": 1300,
+"w": 390,
+"h": 844,
+"title": "9. Админ: новый товар",
+"is_interactive": true,
+"page": "v1"
+},
+"AdminScan.dc.html": {
+"x": 1410,
+"y": 1300,
+"w": 390,
+"h": 844,
+"title": "10. Админ: выдача по QR",
+"is_interactive": true,
+"page": "v1"
+},
+"v2/Login.dc.html": {
+"x": 0,
+"y": 0,
+"w": 390,
+"h": 844,
+"title": "1. Вход",
+"is_interactive": true,
+"page": "v2"
+},
+"v2/Main.dc.html": {
+"x": 470,
+"y": 0,
+"w": 390,
+"h": 844,
+"title": "2. Главная",
+"is_interactive": true,
+"page": "v2"
+},
+"v2/Product.dc.html": {
+"x": 940,
+"y": 0,
+"w": 390,
+"h": 844,
+"title": "3. Товар",
+"is_interactive": true,
+"page": "v2"
+},
+"v2/Cart.dc.html": {
+"x": 1410,
+"y": 0,
+"w": 390,
+"h": 844,
+"title": "4. Корзина и оформление",
+"is_interactive": true,
+"page": "v2"
+},
+"v2/Paid.dc.html": {
+"x": 1880,
+"y": 0,
+"w": 390,
+"h": 844,
+"title": "5. Оплачено: QR и код выдачи",
+"is_interactive": true,
+"page": "v2"
+},
+"v2/Orders.dc.html": {
+"x": 2350,
+"y": 0,
+"w": 390,
+"h": 844,
+"title": "6. Мои заказы",
+"is_interactive": true,
+"page": "v2"
+},
+"v2/AdminOrders.dc.html": {
+"x": 0,
+"y": 1300,
+"w": 390,
+"h": 844,
+"title": "7. Админ: заказы",
+"is_interactive": true,
+"page": "v2"
+},
+"v2/AdminScan.dc.html": {
+"x": 470,
+"y": 1300,
+"w": 390,
+"h": 844,
+"title": "8. Админ: сканер и подтверждение",
+"is_interactive": true,
+"page": "v2"
+},
+"v2/AdminProducts.dc.html": {
+"x": 940,
+"y": 1300,
+"w": 390,
+"h": 844,
+"title": "9. Админ: товары",
+"is_interactive": true,
+"page": "v2"
+},
+"v2/AdminProductEdit.dc.html": {
+"x": 1410,
+"y": 1300,
+"w": 390,
+"h": 844,
+"title": "10. Админ: новый товар",
+"is_interactive": true,
+"page": "v2"
+}
+},
+"order": [
+"Main.dc.html",
+"Login.dc.html",
+"Product.dc.html",
+"Cart.dc.html",
+"Paid.dc.html",
+"Orders.dc.html",
+"AdminOrders.dc.html",
+"AdminProducts.dc.html",
+"AdminProductEdit.dc.html",
+"AdminScan.dc.html",
+"v2/Login.dc.html",
+"v2/Main.dc.html",
+"v2/Product.dc.html",
+"v2/Cart.dc.html",
+"v2/Paid.dc.html",
+"v2/Orders.dc.html",
+"v2/AdminOrders.dc.html",
+"v2/AdminScan.dc.html",
+"v2/AdminProducts.dc.html",
+"v2/AdminProductEdit.dc.html"
+],
+"notes": {
+"t1": {
+"x": 0,
+"y": -300,
+"text": "Покупатель",
+"kind": "title1",
+"maxW": 2740,
+"page": "v1"
+},
+"t2": {
+"x": 0,
+"y": 1000,
+"text": "Админ",
+"kind": "title1",
+"maxW": 1800,
+"page": "v1"
+},
+"n1": {
+"x": 2820,
+"y": 0,
+"w": 300,
+"text": "Демо-входы (только для локальной версии):\nПокупатель: Сомон / 123456\nАдмин: admin / admin\n\nЦены только в рублях. Все экраны нажимаются: кнопка Play у каждого.",
+"size": "m",
+"fill": "orange",
+"page": "v1"
+},
+"g1": {
+"x": 0,
+"y": -300,
+"text": "Покупатель (телефон 1)",
+"kind": "title1",
+"maxW": 2740,
+"page": "v2"
+},
+"g2": {
+"x": 0,
+"y": 1000,
+"text": "Админ (телефон 2)",
+"kind": "title1",
+"maxW": 1800,
+"page": "v2"
+},
+"g3": {
+"x": 2820,
+"y": 0,
+"w": 320,
+"page": "v2",
+"size": "m",
+"fill": "green",
+"text": "Как работают два телефона без связи:\n1. Покупатель оформляет заказ → QR, в нём весь заказ и подпись.\n2. Админ сканирует QR → телефон проверяет подпись, заказ появляется у админа.\n3. На обоих телефонах один и тот же код выдачи (например 4821). Совпал → «Выдать».\n4. Покупатель жмёт «Получил».\n\nДемо-входы: Сомон / 123456, admin / admin. Фото: Pexels (бесплатно)."
+}
+},
+"designSystems": []
+}

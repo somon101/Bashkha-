@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Башха: заказ оплачен</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F7F4}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hs::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:#F5F7F4;color:#111814;font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden">
+<div class="hs" style="position:absolute;inset:0;overflow-y:auto;padding:30px 16px 160px">
+<div style="display:flex;align-items:center;gap:14px">
+<div style="width:56px;height:56px;border-radius:50%;background:#1F9D55;color:#fff;display:grid;place-items:center;flex:none"><svg class="i" style="width:30px;height:30px;stroke-width:2.4" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<div>
+<h1 style="margin:0;font-size:26px;font-weight:800;letter-spacing:-.5px">{{title}}</h1>
+<div style="font-size:14px;color:#6B756F;margin-top:2px">Заказ № 1024 · 1 154 ₽ · Самовывоз</div>
+</div>
+</div>
+
+<sc-if value="{{notGot}}" hint-placeholder-val="{{true}}">
+<div style="background:#FFFFFF;border-radius:28px;padding:18px;margin-top:20px;text-align:center">
+<div style="font-size:16px;font-weight:800">Покажите QR в магазине</div>
+<div style="font-size:13px;color:#6B756F;margin-top:4px">Работает без интернета</div>
+<div style="background:#FFFFFF;border:1px solid rgba(17,24,20,.08);border-radius:24px;padding:16px;margin:14px auto 0;width:212px;box-sizing:border-box">
+<div style="display:grid;grid-template-columns:repeat(25,minmax(0,1fr));aspect-ratio:1/1">
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="625"><div style="background:{{c}}"></div></sc-for>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:12px;background:#E9F6EE;border-radius:18px;padding:12px 14px;margin-top:16px;text-align:left">
+<div style="flex:1"><div style="font-size:13px;color:#146C3A;font-weight:600">Код выдачи</div><div style="font-size:12px;color:#4A544E;margin-top:2px">Сотрудник увидит такой же</div></div>
+<div style="font-size:30px;font-weight:800;letter-spacing:4px;color:#146C3A">4821</div>
+</div>
+</div>
+</sc-if>
+
+<div style="background:#FFFFFF;border-radius:24px;padding:14px 18px;margin-top:12px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+<div style="display:flex;align-items:center;gap:12px;padding:7px 0">
+<span style="width:24px;height:24px;border-radius:50%;background:{{s.dotBg}};color:#fff;display:grid;place-items:center;flex:none"><sc-if value="{{s.done}}" hint-placeholder-val="{{true}}"><svg class="i" style="width:14px;height:14px;stroke-width:2.8" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></sc-if></span>
+<span style="flex:1;font-size:15px;font-weight:{{s.fw}};color:{{s.col}}">{{s.name}}</span>
+<span style="font-size:13px;color:#6B756F">{{s.time}}</span>
+</div>
+</sc-for>
+</div>
+
+<div style="background:#FFFFFF;border-radius:24px;padding:14px 18px;margin-top:12px;display:flex;align-items:center;gap:12px">
+<span style="width:42px;height:42px;border-radius:12px;background:#E9F6EE;color:#1F9D55;display:grid;place-items:center;flex:none"><svg class="i" viewBox="0 0 24 24"><path d="M4 9.5 5.5 4h13L20 9.5M4 9.5h16M4 9.5v10h16v-10M9.5 19.5v-5h5v5"/></svg></span>
+<div><div style="font-size:15px;font-weight:700">Башха, ул. Гагарина, 8</div><div style="font-size:13px;color:#6B756F;margin-top:2px">Открыто до 22:00</div></div>
+</div>
+</div>
+
+<div style="position:absolute;left:16px;right:16px;bottom:20px;display:flex;flex-direction:column;gap:2px">
+<sc-if value="{{notGot}}" hint-placeholder-val="{{true}}"><button onClick="{{got}}" style="height:56px;border-radius:18px;border:0;background:#1F9D55;color:#fff;font:800 16px Inter,sans-serif;cursor:pointer;width:100%">Я получил заказ</button></sc-if>
+<sc-if value="{{gotIt}}" hint-placeholder-val="{{false}}"><a href="Orders.dc.html" style="height:56px;border-radius:18px;background:#1F9D55;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px">Мои заказы</a></sc-if>
+<a href="Main.dc.html" style="height:44px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;color:#6B756F">На главную</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { got: false }; }
+  renderVals() {
+    const N = 25, cells = []; let seed = 1024;
+    const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    const finder = (x, y) => { for (const [fx, fy] of [[0,0],[N-7,0],[0,N-7]]) { const dx = x - fx, dy = y - fy;
+      if (dx >= -1 && dx <= 7 && dy >= -1 && dy <= 7) { if (dx < 0 || dy < 0 || dx > 6 || dy > 6) return 0;
+        return Math.max(Math.abs(dx - 3), Math.abs(dy - 3)) === 2 ? 0 : 1; } } return -1; };
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const f = finder(x, y); cells.push((f === -1 ? rnd() > 0.52 : f === 1) ? '#111814' : 'transparent'); }
+    const got = this.state.got;
+    const steps = [
+      { name:'Оплачен онлайн', time:'12:40', st:2 }, { name:'Собирается', time:'12:41', st: 2 },
+      { name:'Готов к выдаче', time:'12:58', st: got ? 2 : 1 }, { name:'Выдан', time: got ? '13:05' : '', st: got ? 2 : 0 }
+    ].map((s) => ({ ...s, done: s.st === 2, dotBg: s.st === 2 ? '#1F9D55' : s.st === 1 ? '#FFB020' : '#DDE2DC',
+      col: s.st === 0 ? '#6B756F' : '#111814', fw: s.st === 1 ? 800 : 500 }));
+    return { cells, steps, notGot: !got, gotIt: got, title: got ? 'Заказ получен' : 'Оплачено', got: () => this.setState({ got: true }) };
+  }
+}
+</script>
+</body>
+</html>

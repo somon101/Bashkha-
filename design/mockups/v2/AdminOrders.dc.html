@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Башха: админ, заказы</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F7F4}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rb{width:44px;height:44px;border-radius:50%;background:#FFFFFF;border:1px solid rgba(17,24,20,.08);display:grid;place-items:center;color:#111814;padding:0;cursor:pointer;box-sizing:border-box}
+.nav a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#6B756F}
+.nav a.on{background:#1F9D55;color:#fff}
+.qb{height:38px;padding:0 14px;border-radius:12px;border:0;background:#FFFFFF;color:#111814;font:700 14px Inter,sans-serif;display:flex;align-items:center;gap:6px;cursor:pointer}
+.hs::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:#F5F7F4;color:#111814;font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden">
+<div class="hs" style="position:absolute;inset:0;overflow-y:auto;padding:14px 16px 120px">
+<div style="display:flex;align-items:center;gap:12px">
+<a href="Login.dc.html" aria-label="Профиль" style="width:44px;height:44px;border-radius:50%;background:#111814;color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px">А</a>
+<div style="flex:1"><div style="font-size:12px;font-weight:700;color:#1F9D55;letter-spacing:.3px">ПАНЕЛЬ МАГАЗИНА</div><div style="font-size:17px;font-weight:700">Админ</div></div>
+<a class="rb" href="AdminScan.dc.html" aria-label="Сканировать QR"><svg class="i" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M4 12h16"/></svg></a>
+</div>
+
+<div style="background:#146C3A;color:#fff;border-radius:26px;padding:18px;margin-top:16px">
+<div style="font-size:13px;color:#CFEEDB">Выручка сегодня</div>
+<div style="display:flex;align-items:center;gap:10px;margin-top:2px">
+<span style="font-size:34px;font-weight:800;letter-spacing:-1.2px">18 430 ₽</span>
+<span style="height:26px;padding:0 10px;border-radius:99px;background:rgba(255,255,255,.16);font-size:12px;font-weight:700;display:grid;place-items:center">14 заказов</span>
+</div>
+<div style="display:flex;gap:8px;margin-top:14px">
+<a href="AdminScan.dc.html" style="flex:1;height:46px;border-radius:14px;background:#FFFFFF;color:#146C3A;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:15px"><svg class="i" style="width:18px;height:18px" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M4 12h16"/></svg>Сканировать QR</a>
+<a href="AdminProducts.dc.html" style="flex:1;height:46px;border-radius:14px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px"><svg class="i" style="width:18px;height:18px" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5zM3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg>Товары</a>
+</div>
+</div>
+
+<div style="display:flex;align-items:center;justify-content:space-between;margin:22px 4px 4px">
+<div style="font-size:20px;font-weight:800">Заказы</div>
+<button class="qb" onClick="{{cycle}}">{{filterName}}<svg class="i" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+</div>
+<div style="font-size:13px;color:#6B756F;margin:0 4px 10px">Заказ попадает сюда, когда вы сканируете QR покупателя</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{orders}}" as="o" hint-placeholder-count="4">
+<div style="background:#FFFFFF;border-radius:24px;padding:14px 16px">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<div style="font-size:16px;font-weight:800">№ {{o.no}} · {{o.who}}</div>
+<span style="height:26px;padding:0 10px;border-radius:99px;background:{{o.chipBg}};color:{{o.chipCol}};font-size:12px;font-weight:700;display:grid;place-items:center">{{o.status}}</span>
+</div>
+<div style="font-size:13px;color:#6B756F;margin-top:4px">{{o.meta}}</div>
+<div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px">
+<div style="font-size:18px;font-weight:800">{{o.sum}}</div>
+<sc-if value="{{o.canNext}}" hint-placeholder-val="{{true}}"><button class="qb" style="background:#1F9D55;color:#fff" onClick="{{o.next}}">{{o.nextText}}</button></sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+<nav class="nav" style="position:absolute;left:52px;right:52px;bottom:18px;display:flex;justify-content:space-between;padding:6px;background:#FFFFFF;border:1px solid rgba(17,24,20,.08);border-radius:99px;box-shadow:0 10px 30px rgba(17,24,20,.12)">
+<a class="on" href="AdminOrders.dc.html" aria-label="Заказы"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg></a>
+<a href="AdminProducts.dc.html" aria-label="Товары"><svg class="i" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5zM3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></a>
+<a href="AdminScan.dc.html" aria-label="Сканер"><svg class="i" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M4 12h16"/></svg></a>
+<a href="Login.dc.html" aria-label="Профиль"><svg class="i" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8a4 4 0 1 0 0 8M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg></a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { f: 0, st: { 1024:1, 1025:0, 1019:3, 1012:4 } }; }
+  renderVals() {
+    const FLOW = [['Новый', '#7C5CFF', '#F0ECFF', 'Собрать'], ['Готов к выдаче', '#1F9D55', '#E9F6EE', 'Выдать'], ['Собирается', '#B7791F', '#FFF4DE', 'Готов'], ['Едет', '#2F6BFF', '#EAF0FF', 'Доставлен'], ['Выдан', '#6B756F', '#F1F4F0', '']];
+    const base = [
+      { no:1024, who:'Сомон', meta:'12:40 · Самовывоз · Оплачен онлайн · код 4821', sum:'1 154 ₽', del:false },
+      { no:1025, who:'Мадина', meta:'12:55 · Доставка · При получении', sum:'3 210 ₽', del:true },
+      { no:1019, who:'Фарид', meta:'10:15 · Доставка · При получении', sum:'2 380 ₽', del:true },
+      { no:1012, who:'Нигина', meta:'09:30 · Самовывоз · Оплачен онлайн', sum:'760 ₽', del:false }
+    ];
+    const st = this.state.st;
+    const nextOf = (o, s) => s === 0 ? 2 : s === 2 ? (o.del ? 3 : 1) : 4;
+    const F = [['Все', () => true], ['Новые', (s) => s === 0], ['В работе', (s) => s > 0 && s < 4], ['Выданные', (s) => s === 4]];
+    const [filterName, fn] = F[this.state.f];
+    const orders = base.filter((o) => fn(st[o.no])).map((o) => { const s = st[o.no]; const f = FLOW[s];
+      return { ...o, status: f[0], chipCol: f[1], chipBg: f[2], canNext: s !== 4, nextText: s === 2 && o.del ? 'Отправить' : f[3],
+        next: () => this.setState({ st: { ...st, [o.no]: nextOf(o, s) } }) }; });
+    return { orders, filterName, cycle: () => this.setState({ f: (this.state.f + 1) % 4 }) };
+  }
+}
+</script>
+</body>
+</html>
