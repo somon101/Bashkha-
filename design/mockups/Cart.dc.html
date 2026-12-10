@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Башха: корзина</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0B0D}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rb{width:44px;height:44px;border-radius:50%;background:#17171A;border:1px solid rgba(255,255,255,.08);display:grid;place-items:center;color:#F4F5F7;padding:0;cursor:pointer;box-sizing:border-box}
+.stp button{width:30px;height:30px;border-radius:50%;border:0;background:#2A2A30;color:#F4F5F7;display:grid;place-items:center;cursor:pointer;padding:0}
+.seg{flex:1;height:40px;border-radius:99px;border:0;background:transparent;color:#8D929C;font:700 15px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.seg.on{background:#F4F5F7;color:#0B0C0E}
+.opt{width:100%;display:flex;align-items:center;gap:12px;background:#17171A;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:14px;color:#F4F5F7;cursor:pointer;text-align:left;font-family:Inter,sans-serif;box-sizing:border-box}
+.opt.on{border-color:#F4F5F7}
+.ic{width:42px;height:42px;border-radius:50%;background:#1D1D21;display:grid;place-items:center;flex:none}
+.h2{font-size:17px;font-weight:800;margin:22px 4px 10px}
+.hs::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:#0B0B0D;color:#F4F5F7;font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden">
+<div class="hs" style="position:absolute;inset:0;overflow-y:auto;padding:14px 16px 130px">
+<div style="display:flex;align-items:center;gap:12px">
+<a class="rb" href="Main.dc.html" aria-label="Назад"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+<h1 style="margin:0;font-size:26px;font-weight:800;letter-spacing:-.5px;flex:1">Корзина</h1>
+<span style="font-size:14px;color:#8D929C">{{countText}}</span>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px;margin-top:16px">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="4">
+<div style="display:flex;align-items:center;gap:12px;background:#17171A;border-radius:20px;padding:10px 12px 10px 10px">
+<div style="width:52px;height:52px;border-radius:14px;background:{{it.bg}};display:grid;place-items:center;flex:none"><svg viewBox="0 0 24 24" style="width:28px;height:28px;fill:none;stroke:{{it.col}};stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"><path d="{{it.ic}}"/></svg></div>
+<div style="flex:1;min-width:0">
+<div style="font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{it.name}}</div>
+<div style="font-size:15px;font-weight:800;margin-top:3px">{{it.sum}}</div>
+</div>
+<div class="stp" style="display:flex;align-items:center;gap:4px;background:#1D1D21;border-radius:99px;padding:3px">
+<button aria-label="Меньше" onClick="{{it.dec}}"><svg class="i" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<span style="min-width:40px;text-align:center;font-weight:700;font-size:13px">{{it.qtyText}}</span>
+<button aria-label="Больше" onClick="{{it.inc}}"><svg class="i" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+</div>
+</div>
+</sc-for>
+</div>
+
+<div class="h2">Получение</div>
+<div style="display:flex;gap:4px;padding:4px;border-radius:99px;background:#17171A">
+<button class="{{segDel}}" onClick="{{toDel}}"><svg class="i" style="width:18px;height:18px" viewBox="0 0 24 24"><path d="M2.5 6h11v10h-11zM13.5 9.5h4l3 3.5v3h-7M5.5 18a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M15.5 18a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0"/></svg>Доставка</button>
+<button class="{{segPick}}" onClick="{{toPick}}"><svg class="i" style="width:18px;height:18px" viewBox="0 0 24 24"><path d="M4 9.5 5.5 4h13L20 9.5M4 9.5h16M4 9.5v10h16v-10M9.5 19.5v-5h5v5"/></svg>Самовывоз</button>
+</div>
+<div style="background:#17171A;border-radius:20px;margin-top:8px">
+<div style="display:flex;align-items:center;gap:12px;padding:12px 14px">
+<div style="flex:1;min-width:0"><div style="font-size:13px;color:#8D929C">{{placeLabel}}</div><div style="font-size:15px;font-weight:600;margin-top:2px">{{place}}</div></div>
+<svg class="i" viewBox="0 0 24 24" style="color:#8D929C"><path d="M9 5l7 7-7 7"/></svg>
+</div>
+<div style="height:1px;background:rgba(255,255,255,.08);margin:0 14px"></div>
+<div style="display:flex;align-items:center;gap:12px;padding:12px 14px">
+<div style="flex:1"><div style="font-size:13px;color:#8D929C">Когда</div><div style="font-size:15px;font-weight:600;margin-top:2px">{{when}}</div></div>
+<svg class="i" viewBox="0 0 24 24" style="color:#8D929C"><path d="M9 5l7 7-7 7"/></svg>
+</div>
+</div>
+
+<div class="h2">Оплата</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<button class="{{optOnline}}" onClick="{{payOnline}}">
+<span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 6.5h18v11H3zM3 10h18M6.5 14.5h3"/></svg></span>
+<span style="flex:1"><span style="display:block;font-size:15px;font-weight:700">Онлайн картой</span><span style="display:block;font-size:13px;color:#8D929C;margin-top:2px">Сейчас, в приложении</span></span>
+<span style="width:22px;height:22px;border-radius:50%;border:2px solid {{rOnline}};display:grid;place-items:center;box-sizing:border-box"><span style="width:10px;height:10px;border-radius:50%;background:{{dOnline}}"></span></span>
+</button>
+<button class="{{optCash}}" onClick="{{payCash}}">
+<span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h18v10H3zM12 14.5a2.5 2.5 0 1 0 0-5a2.5 2.5 0 1 0 0 5M6 10v4M18 10v4"/></svg></span>
+<span style="flex:1"><span style="display:block;font-size:15px;font-weight:700">При получении</span><span style="display:block;font-size:13px;color:#8D929C;margin-top:2px">Наличными или картой</span></span>
+<span style="width:22px;height:22px;border-radius:50%;border:2px solid {{rCash}};display:grid;place-items:center;box-sizing:border-box"><span style="width:10px;height:10px;border-radius:50%;background:{{dCash}}"></span></span>
+</button>
+</div>
+
+<div style="background:#17171A;border-radius:24px;padding:18px 18px 16px;margin-top:22px">
+<div style="display:flex;justify-content:space-between;font-size:15px;color:#8D929C"><span>Товары</span><span>{{goods}}</span></div>
+<div style="display:flex;justify-content:space-between;font-size:15px;color:#8D929C;margin-top:8px"><span>Доставка</span><span>{{ship}}</span></div>
+<div style="display:flex;justify-content:space-between;font-size:15px;color:#3DDC7A;margin-top:8px"><span>Скидка</span><span>{{disc}}</span></div>
+<div style="font-size:14px;color:#8D929C;margin-top:16px">Итого</div>
+<div style="font-size:40px;font-weight:800;letter-spacing:-1.5px">{{total}}</div>
+</div>
+</div>
+
+<div style="position:absolute;left:16px;right:16px;bottom:24px">
+<a href="Paid.dc.html" style="height:54px;border-radius:99px;background:#F4F5F7;color:#0B0C0E;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;box-shadow:0 12px 30px rgba(0,0,0,.55)">{{cta}}</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { q: { ban: 1.5, milk: 2, chk: 1, brd: 1, choc: 3 }, del: true, online: true }; }
+  renderVals() {
+    const s = this.state;
+    const fmt = (n) => Math.round(n).toLocaleString('ru-RU').replace(/ /g, ' ') + ' ₽';
+    const P = [
+      { id:'ban', name:'Бананы', p:119, o:139, kg:true, col:'#3DDC7A', ic:'M12 7.5c-1.4-1-4.8-1.6-6.4 1.3-1.7 3 .3 8.4 2.7 10.4 1.2 1 2.4.7 3.7.2 1.3.5 2.5.8 3.7-.2 2.4-2 4.4-7.4 2.7-10.4C16.8 5.9 13.4 6.5 12 7.5zM12 7.5c0-2 1-3.5 2.8-4' },
+      { id:'milk', name:'Молоко 3,2%, 1 л', p:89, col:'#6FB0FF', ic:'M9 3h6v3l2 3.5V21H7V9.5L9 6zM7 12h10' },
+      { id:'chk', name:'Куриное филе', p:399, o:459, kg:true, col:'#FF6B7D', ic:'M14.5 4.5c3.3 0 5.5 2.4 5.5 5.3 0 4.5-5 8.7-10.8 9.6-3 .5-5.2-1-5.2-3.3 0-2.2 1.8-3.4 3.2-4.4 2.2-1.6 3.4-7.2 7.3-7.2z' },
+      { id:'brd', name:'Хлеб Бородинский', p:54, col:'#FFD25F', ic:'M5 11.5C3.3 11 3 9.6 3 8.7 3 6.6 5.5 5 12 5s9 1.6 9 3.7c0 .9-.3 2.3-2 2.8V19H5zM9 9.5v2M12 9v2M15 9.5v2' },
+      { id:'choc', name:'Шоколад молочный', p:89, col:'#B99DFF', ic:'M7.8 12a4.2 4.2 0 1 0 8.4 0a4.2 4.2 0 1 0-8.4 0M8.7 9.4 4.5 6.5l1 5zM15.3 14.6l4.2 2.9-1-5z' }
+    ];
+    const r = (x) => Math.round(x * 10) / 10;
+    const set = (id, v) => { const q = { ...s.q, [id]: v }; if (v <= 0) delete q[id]; this.setState({ q }); };
+    const items = P.filter((p) => s.q[p.id]).map((p) => {
+      const n = s.q[p.id]; const st = p.kg ? 0.1 : 1;
+      return { ...p, bg: p.col + '1A', sum: fmt(n * p.p), qtyText: p.kg ? String(n).replace('.', ',') + ' кг' : n + ' шт',
+        inc: () => set(p.id, r(n + st)), dec: () => set(p.id, r(n - st)) };
+    });
+    const goods = P.reduce((a, p) => a + (s.q[p.id] || 0) * (p.o || p.p), 0);
+    const real = P.reduce((a, p) => a + (s.q[p.id] || 0) * p.p, 0);
+    const ship = s.del ? (real >= 1500 ? 0 : 99) : 0;
+    const total = real + ship;
+    const n = items.length;
+    return {
+      items, countText: n + (n === 1 ? ' товар' : n < 5 && n > 0 ? ' товара' : ' товаров'),
+      segDel: s.del ? 'seg on' : 'seg', segPick: s.del ? 'seg' : 'seg on',
+      toDel: () => this.setState({ del: true }), toPick: () => this.setState({ del: false }),
+      placeLabel: s.del ? 'Адрес' : 'Магазин',
+      place: s.del ? 'ул. Ленина, 24, кв. 15' : 'Башха, ул. Гагарина, 8',
+      when: s.del ? 'Как можно скорее · 30–60 мин' : 'Будет готов через 30 мин',
+      optOnline: s.online ? 'opt on' : 'opt', optCash: s.online ? 'opt' : 'opt on',
+      payOnline: () => this.setState({ online: true }), payCash: () => this.setState({ online: false }),
+      rOnline: s.online ? '#F4F5F7' : '#3A3A40', dOnline: s.online ? '#F4F5F7' : 'transparent',
+      rCash: s.online ? '#3A3A40' : '#F4F5F7', dCash: s.online ? 'transparent' : '#F4F5F7',
+      goods: fmt(goods), ship: ship === 0 ? '0 ₽' : fmt(ship), disc: '−' + fmt(goods - real), total: fmt(total),
+      cta: s.online ? 'Оплатить ' + fmt(total) : 'Оформить заказ · ' + fmt(total)
+    };
+  }
+}
+</script>
+</body>
+</html>

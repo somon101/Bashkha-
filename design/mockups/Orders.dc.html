@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Башха: мои заказы</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0B0D}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#8D929C}
+.nav a.on{background:#F4F5F7;color:#0B0C0E}
+.qb{height:38px;padding:0 14px;border-radius:99px;border:0;background:#1D1D21;color:#F4F5F7;font:600 14px Inter,sans-serif;display:flex;align-items:center;gap:6px;cursor:pointer}
+.hs::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:#0B0B0D;color:#F4F5F7;font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden">
+<div class="hs" style="position:absolute;inset:0;overflow-y:auto;padding:20px 16px 120px">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<h1 style="margin:0;font-size:30px;font-weight:800;letter-spacing:-.8px">Заказы</h1>
+<button class="qb" onClick="{{cycle}}">{{filterName}}<svg class="i" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">
+<sc-for list="{{orders}}" as="o" hint-placeholder-count="4">
+<div style="background:#17171A;border-radius:24px;padding:16px">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<div style="font-size:17px;font-weight:800">№ {{o.no}}</div>
+<span style="height:26px;padding:0 10px;border-radius:99px;background:{{o.chipBg}};color:{{o.chipCol}};font-size:12px;font-weight:700;display:grid;place-items:center">{{o.status}}</span>
+</div>
+<div style="font-size:13px;color:#8D929C;margin-top:4px">{{o.meta}}</div>
+<div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px">
+<div style="font-size:20px;font-weight:800">{{o.sum}}</div>
+<sc-if value="{{o.qr}}" hint-placeholder-val="{{false}}"><a class="qb" href="Paid.dc.html" style="background:#F4F5F7;color:#0B0C0E"><svg class="i" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg>QR-код</a></sc-if>
+<sc-if value="{{o.again}}" hint-placeholder-val="{{false}}"><button class="qb" onClick="{{o.repeat}}"><svg class="i" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4"/></svg>Повторить</button></sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<sc-if value="{{toast}}" hint-placeholder-val="{{false}}">
+<div style="position:absolute;left:16px;right:16px;bottom:96px;background:#1D1D21;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:14px 16px;font-size:14px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.5)">Товары добавлены в корзину</div>
+</sc-if>
+
+<nav class="nav" style="position:absolute;left:28px;right:28px;bottom:18px;display:flex;justify-content:space-between;padding:8px;background:#17171A;border:1px solid rgba(255,255,255,.08);border-radius:99px;box-shadow:0 12px 30px rgba(0,0,0,.55)">
+<a href="Main.dc.html" aria-label="Главная"><svg class="i" viewBox="0 0 24 24"><path d="M3.5 11 12 3.8 20.5 11v8.7a1.3 1.3 0 0 1-1.3 1.3h-4.4v-6h-4.6v6H4.8a1.3 1.3 0 0 1-1.3-1.3z"/></svg></a>
+<a href="Main.dc.html" aria-label="Избранное"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.3 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg></a>
+<a href="Cart.dc.html" aria-label="Корзина"><svg class="i" viewBox="0 0 24 24"><path d="M2.5 3.5h2.6l2.3 11.2a1.8 1.8 0 0 0 1.8 1.4h8.6a1.8 1.8 0 0 0 1.8-1.4L21 7H6.4M8 20.5a1 1 0 1 0 2 0a1 1 0 1 0-2 0M17 20.5a1 1 0 1 0 2 0a1 1 0 1 0-2 0"/></svg></a>
+<a class="on" href="Orders.dc.html" aria-label="Заказы"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg></a>
+<a href="Login.dc.html" aria-label="Профиль"><svg class="i" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8a4 4 0 1 0 0 8M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg></a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { f: 0, toast: false }; }
+  renderVals() {
+    const ST = {
+      pick: ['Собирается', '#FFD25F'], go: ['Едет', '#6FB0FF'], ready: ['Готов к выдаче', '#3DDC7A'],
+      done: ['Выдан', '#8D929C'], cancel: ['Отменён', '#FF6B7D']
+    };
+    const all = [
+      { no:1024, st:'pick', meta:'Сегодня, 12:40 · Самовывоз · Оплачен онлайн', sum:'1 154 ₽', active:true },
+      { no:1019, st:'go', meta:'Сегодня, 10:15 · Доставка · При получении', sum:'2 380 ₽', active:true },
+      { no:1003, st:'done', meta:'8 декабря · Доставка · Оплачен онлайн', sum:'864 ₽' },
+      { no:987, st:'done', meta:'2 декабря · Самовывоз · При получении', sum:'1 512 ₽' },
+      { no:975, st:'cancel', meta:'28 ноября · Доставка', sum:'430 ₽' }
+    ];
+    const F = [['Все', () => true], ['Активные', (o) => o.active], ['Завершённые', (o) => !o.active]];
+    const [filterName, fn] = F[this.state.f];
+    const orders = all.filter(fn).map((o) => ({ ...o, status: ST[o.st][0], chipCol: ST[o.st][1], chipBg: ST[o.st][1] + '24',
+      qr: o.no === 1024, again: !o.active,
+      repeat: () => { this.setState({ toast: true }); clearTimeout(this.t); this.t = setTimeout(() => this.setState({ toast: false }), 2000); } }));
+    return { orders, filterName, cycle: () => this.setState({ f: (this.state.f + 1) % 3 }), toast: this.state.toast };
+  }
+}
+</script>
+</body>
+</html>

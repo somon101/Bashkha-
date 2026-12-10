@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Башха: вход</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0B0D}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.seg{flex:1;height:40px;border-radius:99px;border:0;background:transparent;color:#8D929C;font:700 15px Inter,sans-serif;cursor:pointer}
+.seg.on{background:#F4F5F7;color:#0B0C0E}
+.fld{height:54px;border-radius:18px;background:#17171A;border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:12px;padding:0 16px;color:#8D929C}
+.fld input{flex:1;background:none;border:0;outline:none;color:#F4F5F7;font:500 16px Inter,sans-serif;min-width:0}
+.pill{height:54px;border-radius:99px;border:0;width:100%;display:flex;align-items:center;justify-content:center;font:700 16px Inter,sans-serif;cursor:pointer}
+</style>
+</helmet>
+<div style="width:390px;height:844px;background:#0B0B0D;color:#F4F5F7;font-family:Inter,system-ui,sans-serif;box-sizing:border-box;padding:70px 16px 24px;display:flex;flex-direction:column">
+<div style="width:72px;height:72px;border-radius:24px;background:#F4F5F7;color:#0B0C0E;display:grid;place-items:center">
+<svg viewBox="0 0 24 24" style="width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3zM9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+</div>
+<h1 style="margin:22px 0 0;font-size:34px;font-weight:800;letter-spacing:-1px">Башха</h1>
+<div style="font-size:15px;color:#8D929C;margin-top:6px">Супермаркет у дома. Войдите, чтобы заказать.</div>
+
+<div style="display:flex;gap:4px;padding:4px;border-radius:99px;background:#17171A;margin-top:34px">
+<button class="{{segUser}}" onClick="{{toUser}}">Покупатель</button>
+<button class="{{segAdmin}}" onClick="{{toAdmin}}">Админ</button>
+</div>
+
+<label class="fld" style="margin-top:16px">
+<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8a4 4 0 1 0 0 8M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg>
+<input aria-label="Логин" placeholder="Логин" value="{{login}}" onChange="{{onLogin}}">
+</label>
+<label class="fld" style="margin-top:10px">
+<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>
+<input aria-label="Пароль" placeholder="{{passHint}}" type="password" inputMode="{{inputMode}}" value="{{pass}}" onChange="{{onPass}}">
+</label>
+<sc-if value="{{showErr}}" hint-placeholder-val="{{false}}">
+<div style="font-size:14px;color:#FF6B7D;margin:10px 4px 0">Неверный логин или пароль</div>
+</sc-if>
+
+<div style="margin-top:20px">
+<sc-if value="{{ok}}" hint-placeholder-val="{{false}}"><a class="pill" href="{{target}}" style="background:#F4F5F7;color:#0B0C0E">Войти</a></sc-if>
+<sc-if value="{{notOk}}" hint-placeholder-val="{{true}}"><button class="pill" style="background:#F4F5F7;color:#0B0C0E" onClick="{{tryIn}}">Войти</button></sc-if>
+</div>
+
+<div style="flex:1"></div>
+<div style="background:#17171A;border-radius:20px;padding:14px 16px">
+<div style="font-size:13px;color:#8D929C">Демо-вход (только на этом телефоне)</div>
+<button onClick="{{fill}}" style="margin-top:8px;width:100%;display:flex;align-items:center;justify-content:space-between;background:#1D1D21;border:0;border-radius:14px;padding:12px 14px;color:#F4F5F7;font:600 15px Inter,sans-serif;cursor:pointer">
+<span>{{demoText}}</span><span style="color:#8D929C;font-size:13px">Подставить</span>
+</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { role: 'user', login: '', pass: '', tried: false }; }
+  renderVals() {
+    const s = this.state;
+    const admin = s.role === 'admin';
+    const cred = admin ? ['admin', 'admin'] : ['Сомон', '123456'];
+    const ok = s.login.trim().toLowerCase() === cred[0].toLowerCase() && s.pass === cred[1];
+    return {
+      segUser: admin ? 'seg' : 'seg on', segAdmin: admin ? 'seg on' : 'seg',
+      toUser: () => this.setState({ role: 'user', login: '', pass: '', tried: false }),
+      toAdmin: () => this.setState({ role: 'admin', login: '', pass: '', tried: false }),
+      login: s.login, pass: s.pass,
+      onLogin: (e) => this.setState({ login: e.target.value, tried: false }),
+      onPass: (e) => this.setState({ pass: admin ? e.target.value : e.target.value.replace(/\D/g, ''), tried: false }),
+      passHint: admin ? 'Пароль' : 'Пароль (только цифры)',
+      inputMode: admin ? 'text' : 'numeric',
+      ok, notOk: !ok, showErr: s.tried && !ok,
+      tryIn: () => this.setState({ tried: true }),
+      target: admin ? 'AdminOrders.dc.html' : 'Main.dc.html',
+      demoText: admin ? 'admin  ·  admin' : 'Сомон  ·  123456',
+      fill: () => this.setState({ login: cred[0], pass: cred[1], tried: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{"v":3,"createdOnFiles":{"v":1,"at":"2026-12-10T10:00:00Z"},"title":"Башха: макеты приложения","launch":{"view":"canvas"},"pages":[],
+"boards":{
+"Login.dc.html":{"x":0,"y":0,"w":390,"h":844,"title":"1. Вход","is_interactive":true},
+"Main.dc.html":{"x":470,"y":0,"w":390,"h":844,"title":"2. Главная","is_interactive":true},
+"Product.dc.html":{"x":940,"y":0,"w":390,"h":844,"title":"3. Товар","is_interactive":true},
+"Cart.dc.html":{"x":1410,"y":0,"w":390,"h":844,"title":"4. Корзина и оформление","is_interactive":true},
+"Paid.dc.html":{"x":1880,"y":0,"w":390,"h":844,"title":"5. Оплачено, QR","is_interactive":true},
+"Orders.dc.html":{"x":2350,"y":0,"w":390,"h":844,"title":"6. Мои заказы","is_interactive":true},
+"AdminOrders.dc.html":{"x":0,"y":1300,"w":390,"h":844,"title":"7. Админ: заказы","is_interactive":true},
+"AdminProducts.dc.html":{"x":470,"y":1300,"w":390,"h":844,"title":"8. Админ: товары","is_interactive":true},
+"AdminProductEdit.dc.html":{"x":940,"y":1300,"w":390,"h":844,"title":"9. Админ: новый товар","is_interactive":true},
+"AdminScan.dc.html":{"x":1410,"y":1300,"w":390,"h":844,"title":"10. Админ: выдача по QR","is_interactive":true}
+},
+"order":["Main.dc.html","Login.dc.html","Product.dc.html","Cart.dc.html","Paid.dc.html","Orders.dc.html","AdminOrders.dc.html","AdminProducts.dc.html","AdminProductEdit.dc.html","AdminScan.dc.html"],
+"notes":{
+"t1":{"x":0,"y":-300,"text":"Покупатель","kind":"title1","maxW":2740},
+"t2":{"x":0,"y":1000,"text":"Админ","kind":"title1","maxW":1800},
+"n1":{"x":2820,"y":0,"w":300,"text":"Демо-входы (только для локальной версии):\nПокупатель: Сомон / 123456\nАдмин: admin / admin\n\nЦены только в рублях. Все экраны нажимаются: кнопка Play у каждого.","size":"m","fill":"orange"}
+},
+"designSystems":[]}
