@@ -1,0 +1,7 @@
+build/
+.dart_tool/
+.flutter-plugins*
+*.iml
+.idea/
+pubspec.lock
+pubspec_overrides.yaml
