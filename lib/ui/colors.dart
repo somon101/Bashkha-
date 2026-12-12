@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 
 class Pal extends ThemeExtension<Pal> {
-  const Pal({required this.bg, required this.card, required this.card2, required this.ink, required this.mut, required this.line, required this.accent, required this.onAccent, required this.ok, required this.bad, required this.run, required this.info, required this.plan, required this.off, required this.brand, required this.brandSoft, required this.track});
+  const Pal({required this.bg, required this.card, required this.card2, required this.ink, required this.mut, required this.line, required this.accent, required this.onAccent, required this.ok, required this.bad, required this.run, required this.info, required this.plan, required this.off, required this.brand, required this.brandSoft, required this.track, required this.edit});
   final Color bg; // фон экрана
   final Color card; // карточки, меню
   final Color card2; // вложенные поверхности
@@ -20,6 +20,7 @@ class Pal extends ThemeExtension<Pal> {
   final Color brand; // фиолетовый GuYo: выбранное, прогресс
   final Color brandSoft; // мягкий фиолетовый: фон выбранного
   final Color track; // дорожка прогресса, заготовки загрузки
+  final Color edit; // правили в проекте (метка файла)
 
   static const dark = Pal(
     bg: Color(0xFF0B0B0D),
@@ -39,6 +40,7 @@ class Pal extends ThemeExtension<Pal> {
     brand: Color(0xFF7C84F0),
     brandSoft: Color(0xFF262A46),
     track: Color(0xFF2C3150),
+    edit: Color(0xFFFF9A5F),
   );
   static const light = Pal(
     bg: Color(0xFFECECEF),
@@ -58,6 +60,7 @@ class Pal extends ThemeExtension<Pal> {
     brand: Color(0xFF5862DD),
     brandSoft: Color(0xFFEEF0FF),
     track: Color(0xFFE4E7F5),
+    edit: Color(0xFFE0702A),
   );
 
   @override
